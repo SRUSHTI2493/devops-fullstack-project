@@ -1,20 +1,27 @@
-# Use lightweight Python image
-FROM python:3.10-slim
+# 1️⃣ Base image
+# We use official Python image (lightweight version)
+FROM python:3.11-slim
 
-# Set working directory inside container
+# 2️⃣ Set working directory inside container
+# All commands will run inside /app
 WORKDIR /app
 
-# Copy dependency file
+# 3️⃣ Copy requirements file first
+# This helps Docker cache dependencies
 COPY requirements.txt .
 
-# Install dependencies
+# 4️⃣ Install Python dependencies
+# --no-cache-dir keeps image small
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy application code
-COPY app.py .
+# 5️⃣ Copy rest of backend code
+COPY . .
 
-# Expose backend port
+# 6️⃣ Expose port
+# Flask runs on port 5000
 EXPOSE 5000
 
-# Start application
+# 7️⃣ Command to run the app
+# This runs when container starts
 CMD ["python", "app.py"]
+

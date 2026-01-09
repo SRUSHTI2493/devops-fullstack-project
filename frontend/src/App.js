@@ -1,43 +1,33 @@
 import { useEffect, useState } from "react";
-import logo from "./logo.svg";
 import "./App.css";
 
 function App() {
-  const [message, setMessage] = useState("Loading...");
+  const [products, setProducts] = useState([]);
 
   useEffect(() => {
-    fetch("http://localhost:5000")
-      .then((response) => response.json())
-      .then((data) => {
-        setMessage(data.message);
-      })
-      .catch((error) => {
-        console.error("Error fetching backend:", error);
-        setMessage("Backend not reachable ❌");
-      });
+    fetch("http://localhost:5000/api/products")
+      .then((res) => res.json())
+      .then((data) => setProducts(data));
   }, []);
 
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <h1>DevOps CI/CD Project</h1>
-        <p>{message}</p>
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
+    <div className="app">
+      <header className="header">
+        <h1>🛒 Mini E-Commerce Store</h1>
+        <p>React • Flask • PostgreSQL</p>
       </header>
+
+      <div className="product-grid">
+        {products.map((p) => (
+          <div className="card" key={p.id}>
+            <h3>{p.name}</h3>
+            <p className="price">₹ {p.price}</p>
+            <button>Add to Cart</button>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
 
 export default App;
-
